@@ -1,23 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import AddTask from "./components/AddTask";
+import ListTask from "./components/ListTask";
+import { useDispatch } from "react-redux";
+import { filterTasks } from "./redux/actions";
 
 function App() {
+  const dispatch = useDispatch();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px" }}>
+      <h1>Redux ToDo App</h1>
+
+      <AddTask />
+
+      <div style={{ marginTop: "20px" }}>
+        <button onClick={() => dispatch(filterTasks("all"))}>All</button>
+        <button onClick={() => dispatch(filterTasks("done"))}>Done</button>
+        <button onClick={() => dispatch(filterTasks("not"))}>Not Done</button>
+      </div>
+
+      <ListTask />
     </div>
   );
 }
